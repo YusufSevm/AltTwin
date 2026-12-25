@@ -1,0 +1,482 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AltTwin • Chart accessibility audit</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f7fa;margin:0;color:#17273b;font:16px/1.46 DM,Arial,sans-serif}header{background:white;border-bottom:1px solid #dae3e9}main,nav{max-width:1420px;width:93%;margin:auto}nav,.row,.head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}nav{min-height:74px}.brand{font-size:26px;font-weight:bold;letter-spacing:-1px;display:flex;gap:10px;align-items:center}.head{margin:30px auto 23px}h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,2.5vw,36px);letter-spacing:-1.3px}h2{font-size:20px;letter-spacing:-.5px}h3{font-size:17px}p,small{color:#536478}small{font-size:14px}button,a,select,summary{cursor:pointer;color:#182b40;font:700 14px DM,Arial,sans-serif;text-decoration:none}button,a,select{padding:10px 14px;border-radius:9px;border:1px solid #cdd7df;background:white}button:hover,a:hover,select:hover{box-shadow:0 0 0 2px #97d5ca}.dark{background:#182b40;color:white;border-color:#182b40}.primary{background:#007569;color:white;border:0;padding:13px 19px;font-size:16px}.grid{display:grid;grid-template-columns:minmax(315px,30%) 1fr;gap:22px;align-items:start}.card,aside,details{background:white;border:1px solid #dae2e9;border-radius:16px;padding:20px;box-shadow:0 2px 4px #17273b04;min-width:0}label{display:block;font-weight:bold;margin:14px 0 6px}input,textarea{display:block;padding:9px 10px;border:1px solid #c9d4de;border-radius:8px;font:16px/1.4 DM,Arial,sans-serif;width:100%;min-width:0;color:inherit;background:white}textarea{resize:vertical}#run{width:100%;margin-top:16px}#out{min-width:0;display:grid;gap:15px}.status{padding:17px 21px;background:#fff7e6;border:1px solid #f3d7a6;border-radius:14px;color:#774501}.good{background:#e3f7f0;border-color:#b4e1d6;color:#006454}.status p{color:inherit;margin-top:3px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:15px;min-width:0}.card{overflow-wrap:anywhere}.chart{--col:#007e71;--bg:#e8f8f3}.twin{--col:#704ac1;--bg:#f3efff}.chart h3:before{content:'';background:var(--col);display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:9px}.answer{color:var(--col);background:var(--bg);padding:12px 15px;border-radius:10px;font-weight:bold;font-size:19px}.answer small{display:block;color:inherit;font-weight:400}svg{display:block;width:100%}input[type=range]{padding:0;accent-color:#7652cc;margin:13px 0;cursor:pointer}#intent{font-size:14px;margin:8px 0;color:#6744a7}.link{color:#006d61;background:none;border:none;padding:5px}.flex{flex:1;min-width:175px}.foot{padding:18px 0 30px;font-size:14px;color:#506179}#data{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-top:8px}.row label{margin:0}.gap{margin:15px 0 6px}.tag{font-size:14px;font-weight:bold;color:#6641b6;background:#f2ecff;padding:4px 9px;border-radius:7px}details p{margin:11px 0}dialog{color:inherit;border:none;border-radius:18px;padding:25px;width:min(94%,560px)}dialog::backdrop{background:#182b4077}dialog p{margin:12px 0}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #176bc2;outline-offset:2px}.mini{font-size:14px;padding:7px 10px}#msg{color:#9c361c}#photo{max-width:100%;max-height:230px}#out:focus{outline:none}hr{border:none;border-top:1px solid #dee5ea;margin:16px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.55 DM,Arial,sans-serif}
+@media(max-width:1040px){.grid{grid-template-columns:300px minmax(0,1fr);gap:12px}.card,aside{padding:14px}.pair{gap:10px}.answer{font-size:16px}.head{margin:18px 0}}
+@media(max-width:865px){.grid{display:block}#out{margin-top:15px}.head p{margin-bottom:8px}nav{height:auto;padding:12px 0}.brand{font-size:22px}nav button,nav a{padding:8px}nav .row{gap:4px}#demo{display:none}}
+@media(max-width:590px){.pair{grid-template-columns:1fr}h1{letter-spacing:-.7px}.head select{max-width:58vw}.card,aside{padding:16px}.head{gap:6px}.status{padding:15px}.answer{font-size:18px}nav .row button{font-size:13px}}
+@media print{header,.head .row,aside,button,.foot,input,summary{display:none}.grid{display:block}.pair{grid-template-columns:1fr 1fr}.card{break-inside:avoid}}
+:root{--ink:#182840;--accent:#006759}
+body{background:#f3f6f9;color:var(--ink);font-family:Arial,sans-serif}
+button,a,select{font-family:inherit}
+main,nav{max-width:1280px}
+.head{margin:22px auto 20px}
+h1{letter-spacing:-1.1px}
+aside{position:relative}
+#data label{margin:0;align-self:center;font-weight:500;overflow-wrap:anywhere}
+#data input{text-align:right;font-variant-numeric:tabular-nums;padding:6px 9px}
+#data{margin-top:12px}
+#out{gap:14px}
+.card,aside,details{border-color:#dbe3e9;box-shadow:0 2px 5px #23395005}
+.chart{--col:#006a60;--bg:#e6f6f1}
+.twin{--col:#6035b3;--bg:#f2edff}
+.chart svg{max-height:230px;margin:5px auto}
+.answer{padding:11px 14px}
+.answer small{font-size:13px;font-weight:600}
+.math{font-size:14px;font-weight:400;margin-top:3px}
+.note{font-size:14px;margin:4px 0 10px}
+.group{display:grid;grid-template-columns:1.4fr 1fr auto;gap:12px;text-align:left;align-items:center;width:100%;padding:10px 0;border:0;border-radius:4px}
+.group b{font-variant-numeric:tabular-nums;min-width:56px;text-align:right}
+.track,.track span{height:9px;border-radius:6px;background:#e9edf4;display:block}
+.track span{background:#7151bf;min-width:2px}
+#slide{height:22px;margin:6px 0}
+#difference{font-size:15px;color:#4d367b}
+#intent{background:#f5f1ff;border-radius:8px;padding:9px 11px;color:#52328f;overflow-wrap:anywhere}
+#intent:empty{display:none}
+table{border-collapse:collapse;width:100%;margin-top:12px;font-size:14px}
+th,td{text-align:right;border-bottom:1px solid #dee6ed;padding:7px 4px}
+th:first-child{text-align:left;overflow-wrap:anywhere}
+caption{text-align:left;font-weight:700}
+#previewText,#previewQuestion{font-size:20px;line-height:1.65;white-space:pre-wrap;color:var(--ink)}
+#previewQuestion{font-weight:700}
+#preview{width:min(94%,680px);padding:32px}
+#preview h2{font-size:24px}
+.skip{position:fixed;left:8px;top:-90px;z-index:3}
+.skip:focus{top:5px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+:focus-visible,#out:focus-visible{outline:3px solid #1855b2;outline-offset:3px}
+#review{display:flex;gap:10px;align-items:center;font-size:15px}
+#review input{width:20px;height:20px;flex-shrink:0}
+[hidden]{display:none!important}
+#title{overflow-wrap:anywhere}
+dialog{overflow-wrap:anywhere}
+#out>*,aside,summary{overflow-wrap:anywhere}
+select{max-width:100%}
+@media(max-width:590px){.group{grid-template-columns:1fr auto}.track{display:none}.head select{max-width:51vw}.row{gap:6px}aside,.card,details{padding:14px}nav .row{width:100%}.pair{grid-template-columns:minmax(0,1fr)}.status{padding:12px}#preview{padding:18px}h2{font-size:18px}.head .row{width:100%}th,td{font-size:13px}button{min-height:40px}#data{grid-template-columns:minmax(0,1fr) 84px}}
+</style><a href="#out" class="skip">Skip to results</a><div role="status" class="sr" id="live"></div>
+<header><nav><div class="brand"><svg aria-hidden="true" style="width:38px" viewBox="0 0 44 38" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 31L16 7L27 31" stroke="#008674"/><path d="M17 31L28 7L39 31" stroke="#7752cc"/></svg>AltTwin</div><div class="row"><button class="link" onclick="el('help').showModal()">How it works</button><button onclick="preview()">Student view</button><button onclick="save()">Export report</button></div></nav></header>
+<main><div class="head"><div><h1>Chart accessibility audit</h1><p>Can a student answer the question using only the chart description?</p></div><div class="row"><select aria-label="Examples" id="ex" onchange="if(this.value!=='')loadSample(+this.value);this.value=''"><option value="">Load example</option></select><button class="dark" onclick="edit(true)">＋ New audit</button></div></div>
+<div class="grid"><aside><div class="row"><h2>Chart data</h2><button class="mini" onclick="edit(false)">Import or edit</button></div>
+<div class="row gap"><small id="title"></small><select class="mini" id="kind" aria-label="Chart style" onchange="run()"><option>Bar</option><option>Line</option></select></div><div id="data"></div>
+<hr><div class="row"><label for="alt">Alt text</label><button class="link" onclick="listen()">Listen / stop</button></div><textarea rows="3" id="alt" maxlength="1400"></textarea><button class="link" onclick="el('help').showModal()">Wording guide</button>
+<div class="row gap"><label for="q">Exam question</label><select id="ask" class="mini" aria-label="Question templates" onchange="if(this.value!==''){useTemplate(+this.value)}this.value=''"><option value="">Choose</option></select></div><textarea rows="2" id="q" maxlength="220"></textarea><div id="intent"></div><button class="primary" id="run" onclick="run(true)">Run audit</button></aside>
+<section id="out" tabindex="-1" aria-label="Audit results"></section></div>
+<div class="row foot"><span>◇ On-device analysis · English · Whole numbers</span><button class="link" onclick="el('help').showModal()">Method &amp; limits</button></div>
+<dialog id="help" aria-label="Wording guide"><button style="float:right" onclick="el('help').close()">Close</button><h2>How it works</h2><p>Import one series of 3–6 nonnegative integers. Check the title, units, labels and upper bound. The student must receive these along with the description.</p><p>Use exact English clauses separated by periods. Replace these labels and values with yours.</p><pre>January: 92. March: 126.
+Visits rose each month from 92 in January to 126 in March.
+Loans fell every month.
+February was above 95. February was below 115.
+February was the highest. Total: 317.
+February was higher than January.
+January was at least 90. March was at most 130.</pre><p>Choose a question template or enter a supported exact wording. A local nearest-neighbor classifier suggests a possible template for unrecognized English, but cannot approve it. Check the interpretation; a suggestion is not a verdict. Increases and decreases compare adjacent intervals. Highest and lowest return categories. Overall change means last minus first. Biggest change uses absolute steps. A missing rise or drop has magnitude zero. For two labels try “What is the sum of A and C?”, “Find the average of A and C”, “What is the difference between A and C?” (absolute) or “What is the change from A to C?” (signed). Avoid compound, filtered or conditional questions. Only verified whole-question wording and exact two-label templates can authorize a verdict. For anything else the app abstains. Choose a suggested template only if it means the same thing. Always verify the interpretation.</p><p>Rules translate supported phrases into constraints. A twin must satisfy all of them. The search stops without a verdict above 60,000 matches or 500,000 search nodes. Suggested additions minimize the number of disclosed source values. Direct hints are checked only for explicit highest, lowest and total statements.</p><p>Review every result. Numerical sufficiency under these assumptions cannot certify accessibility. Listen uses your browser’s speech service if available.</p><p>Example adapted from W3C WAI, Long Description Example, site 3. The abbreviated description and question are ours.</p><button class="primary" onclick="el('help').close()">Close guide</button></dialog>
+<dialog id="preview" aria-labelledby="ph"><div class="row"><h2 id="ph">Student view</h2><button onclick="el('preview').close()">Close</button></div><hr><p id="previewText"></p><h3>Question</h3><p id="previewQuestion"></p><button onclick="listen()">Read aloud</button> <button onclick="window.speechSynthesis?.cancel()">Stop</button></dialog>
+<dialog id="edit" aria-label="Chart editor"><div class="row"><h2>Chart editor</h2><button onclick="el('edit').close()">Cancel</button></div><p>Import a two-column CSV or a simple vertical bar chart with 3–6 evenly spaced, solid colored bars on white and a zero baseline. Check the extracted values before saving.</p>
+<input type="file" id="file" aria-label="Chart or CSV" accept=".csv,.png,.jpg,.jpeg,.webp" onchange="readfile(this.files[0])"><img id="photo" alt="Uploaded chart for verification" hidden>
+<div id="cal" hidden><label for="maxval">Actual value of the tallest bar</label><input type="number" id="maxval" oninput="scaleBars()"></div><div id="confirm" hidden><label id="review"><input type="checkbox" id="verified">I checked the bar count, labels, estimates and scale against the image.</label></div><p id="msg" role="status"></p>
+<label for="heading">Chart title and unit</label><input id="heading" maxlength="45"><label for="labels">Labels, separated by commas</label><input id="labels"><label for="values">Values in the same order</label><input id="values"><label for="cap">Scale maximum</label><input type="number" id="cap"><p>New data starts with a full description. Remove a value to test ambiguity.</p><button class="primary" onclick="commit()">Use chart</button></dialog>
+</main><script>
+const samples=[
+['Visits (thousands)','January, February, March','92, 99, 126','Visits rose each month from 92 in January to 126 in March.','Between which two months did visits increase the most?',150],
+['Library loans','April, May, June, July','28,21,12,8','Loans fell every month from 28 in April to 8 in July.','Which interval had the largest decrease?',35],
+['Garden plots','North, South, East','23,12,18','North was the highest. South: 12. East: 18.','Which group had the highest value?',30],
+['Attendance','Red, Blue, Green','15,21,18','Red: 15. Blue: 12. Green: 18.','Which group had the lowest value?',30]];
+samples.splice(1,0,[...samples[0].slice(0,4),'What was the overall change in visits?',150])
+const training={
+'Largest increase':['Which interval had the largest increase?','When did visits increase the most?','When was the biggest rise?','Which pair saw the greatest growth?','Which months show the steepest climb?','When did sales rise most?','When was the biggest gain?'],
+'Largest decrease':['Which interval had the largest decrease?','When did visits decrease the most?','When was the biggest fall?','When did sales drop most?','Where was the steepest decline?','When was the greatest loss?'],
+'Overall change':['What was the overall change?','What is the net change?','Find the difference from start to finish','How much did visits change in total?'],
+'Highest':['Which group had the highest value?','When was the maximum?','Which month had the most visits?','Which category peaked?'],
+'Lowest':['Which group had the lowest value?','When was the minimum?','Which month had the fewest visits?','Which category had the least?'],
+'Total':['What is the sum of all values?','How many visits in total?','How many altogether?','What was the total?'],
+'Average':['What is the mean?','What is the average value?','Find the average attendance'],
+'Range':['What is the range?','What is the difference between the highest and lowest values?','Find the gap between maximum and minimum']
+}
+samples.push(['Points','A, B, C','2, 8, 3','A: 2. C: 3.','What is the sum of A and C?',10])
+Object.assign(training,{
+ 'Maximum value':['What is the maximum value?','How high was the peak?','What was the largest number?'],
+ 'Minimum value':['What is the minimum value?','How low was the trough?','What was the smallest number?'],
+ 'Median':['What is the median?','Find the middle value after sorting'],
+ 'Biggest change':['Which pair had the largest absolute change?','When was the biggest swing?'],
+ 'Increase amount':['How large was the biggest increase?','What was the largest gain?'],
+ 'Decrease amount':['How large was the biggest drop?','What was the steepest decline?']
+})
+const names=Object.keys(training)
+;[
+ ['Which period saw the sharpest jump?','Where did the numbers go up the most?','Between which years was the largest increase?','When was growth greatest?','Which consecutive days showed the greatest improvement?'],
+ ['Which period saw the sharpest plunge?','Where did numbers go down the most?','Which pair had the biggest reduction?','When was the loss greatest?'],
+ ['By how much did the figure change from first to last?','Give the net difference','Compute the overall increase','What was the end minus the beginning?'],
+ ['Which bar is tallest?','Who recorded the highest score?','Which month led?','Where did sales peak?','Which year had the largest number?'],
+ ['Which bar is shortest?','Who recorded the lowest score?','Where was attendance at its lowest?','Which day had the smallest number?'],
+ ['Add up the numbers','Find the combined total','What do the values add up to?','How many in all?','Compute the sum of the entries.'],
+ ['Calculate the arithmetic mean','On average how many were there?','What was the average per day?'],
+ ['How far apart are the largest and smallest numbers?','Subtract the lowest from the highest','Compute the spread between the extremes']
+].forEach((a,i)=>training[names[i]].push(...a))
+function features(q){
+ const a=new Set()
+ for(let w of q.toLowerCase().match(/[a-z]+/g)||[]){
+ if(/^(which|the|what|was|had|how|when|is|a|in|of|did|and|between|visits|value|months?|group|interval|sales|category|all|there|were|two)$/.test(w))continue
+ a.add(w);w='^'+w+'$';for(let j=0;j<w.length-2;j++)a.add(':'+w.slice(j,j+3))
+ } return a
+}
+const docs=names.flatMap((k,i)=>training[k].map(s=>[i,features(s)])),df=new Map()
+for(const [,set] of docs)for(const t of set)df.set(t,1+(df.get(t)||0))
+function classify(q){
+ const f=features(q),scores=names.map(()=>0)
+ for(const [i,v] of docs){
+ let dot=0,a=0,b=0
+ for(const t of new Set([...f,...v])){
+ let g=Math.log(2+docs.length/(df.get(t)||1))*(t.startsWith(':')?1:3)
+ if(v.has(t))a+=g;if(f.has(t))b+=g;if(v.has(t)&&f.has(t))dot+=g}
+ scores[i]=Math.max(scores[i],dot/Math.sqrt(a*b)||0)
+ }
+ const order=scores.map((_,i)=>i).sort((a,b)=>scores[b]-scores[a]),k=order[0]
+ return {k,score:scores[k],margin:scores[k]-scores[order[1]],scores}
+}
+// The classifier proposes a question family; it never authorizes a numerical verdict.
+// Only whole-string verified phrases and exact two-label templates can authorize one.
+const unsupported='Question outside the supported scope. No verdict. Choose a template only if it matches the original question.'
+const normalizeQuestion=q=>q.trim().replace(/[?.!]$/,'').trim().replace(/\s+/g,' ').toLowerCase()
+const fullPhrases=[
+ ['Between which two months did visits increase the most?','Which period posted the largest jump?','When did attendance climb most sharply?','Which adjacent weeks showed the greatest rise?'],
+ ['Which interval recorded the sharpest fall?','When did traffic decline the most?','Which pair of periods saw the largest loss?'],
+ ['What was the overall change in visits?','Calculate the net change across the chart.','How much did revenue change from start to finish?','Find the overall difference.'],
+ ['Which department had the most customers?','Which column is the tallest?','Where was production at its maximum?'],
+ ['Who got the fewest votes?','Which team posted the smallest score?','Where is the minimum recorded?'],
+ ['How many books were borrowed altogether?','Calculate the total attendance.','What do all the numbers add up to?','Total?'],
+ ['Find the mean score.','What is the average number of tickets sold?'],
+ ['How large is the gap between highest and lowest?','Give the range of scores.'],
+ ['What is the highest recorded score?'],
+ ['Find the lowest number in the chart.'],
+ ['Calculate the median score.'],
+ ['Which pair of weeks saw the biggest change?'],
+ ['How big was the largest jump?'],
+ ['What was the largest drop in attendance?']
+]
+const exactFull=new Map()
+for(let k=0;k<names.length;k++){
+ for(const phrase of [training[names[k]][0],...fullPhrases[k]]){
+  const key=normalizeQuestion(phrase)
+  if(exactFull.has(key)&&exactFull.get(key)!==k)throw Error('Ambiguous verified template')
+  exactFull.set(key,k)
+ }
+}
+function interpret(question,L=[]){
+ if(typeof question!=='string'||question.length>220)throw Error(unsupported)
+ const q=normalizeQuestion(question),matches=[]
+ const all=L.map((_,i)=>i)
+ if(exactFull.has(q))matches.push({k:exactFull.get(q),scope:all,mode:''})
+ for(let i=0;i<L.length;i++)for(let j=0;j<L.length;j++){
+  if(i===j)continue
+  const a=L[i],b=L[j]
+  const variants=[
+   [5,'',[ 'What is the sum of '+a+' and '+b, 'Sum of '+a+' and '+b, 'Add '+a+' and '+b, a+' + '+b, 'What is the combined total for '+a+' and '+b]],
+   [6,'',['Find the average of '+a+' and '+b,'What is the average of '+a+' and '+b]],
+   [2,'absolute',['What is the difference between '+a+' and '+b,'Difference between '+a+' and '+b,'What is the absolute difference between '+a+' and '+b]],
+   [2,'',['Calculate the change from '+a+' to '+b,'What is the change from '+a+' to '+b]]
+  ]
+  for(const [k,mode,phrases] of variants){
+   if(phrases.some(p=>normalizeQuestion(p)===q))matches.push({k,mode,scope:[i,j]})
+  }
+ }
+ // A label containing conjunctions or a reserved phrase may create more than one interpretation.
+ // Never pick one arbitrarily.
+ const unique=new Map(matches.map(m=>[JSON.stringify(m),m]))
+ if(unique.size!==1)throw Error(unsupported)
+ const {k,scope,mode}=unique.values().next().value
+ const model=classify(question)
+ const description=(mode==='absolute'?'Absolute difference':names[k])+
+ (scope.length===L.length?' · full series':' · '+scope.map(i=>L[i]).join(' & '))
+ return {k,scope,mode,description,match:names[model.k],score:model.score}
+}
+function infer(q){try{return interpret(q).k}catch{return -1}}
+function calc(x,k,L,query){
+ if(query){x=query.scope.map(i=>x[i]);L=query.scope.map(i=>L[i])}
+ if(k===8)return String(Math.max(...x))
+ if(k===9)return String(Math.min(...x))
+ if(k===10){
+  let a=[...x].sort((a,b)=>a-b),i=Math.floor(a.length/2)
+  return String(a.length%2?a[i]:(a[i]+a[i-1])/2)
+ }
+ if(k===2&&query?.mode==='absolute')return String(Math.abs(x.at(-1)-x[0]))
+ if(k===2&&query?.mode==='decrease')return x[0]<x.at(-1)?'No net decrease':String(x[0]-x.at(-1))
+ if(k===2&&query?.mode==='increase'&&x[0]>x.at(-1))return 'No net increase'
+ let dif=x.slice(1).map((v,i)=>v-x[i]),s=x.reduce((a,b)=>a+b,0)
+ if(k===2)return String(x.at(-1)-x[0])
+ if(k===5)return String(s)
+ if(k===6)return s%x.length?s+'/'+x.length:String(s/x.length)
+ if(k===7)return String(Math.max(...x)-Math.min(...x))
+ if(k===12)return String(Math.max(0,...dif))
+ if(k===13)return String(Math.max(0,...dif.map(v=>-v)))
+ const interval=k<2||k===11
+ let z=k===11?dif.map(Math.abs):interval?dif:x,m=k===0||k===3||k===11?Math.max(...z):Math.min(...z)
+ if(k===0&&m<=0)return 'No increase'
+ if(k===1&&m>=0)return 'No decrease'
+ let a=z.flatMap((v,i)=>v===m?[interval?L[i]+' – '+L[i+1]:L[i]]:[])
+ return (a.length>1?'Tie · ':'')+a.join(', ')
+}
+function solve([title,labels,vals,alt,q,cap]){
+ let L=labels.split(',').map(s=>s.trim()),x=vals.split(',').map(s=>/^\d+$/.test(s.trim())?Number(s):NaN),n=L.length
+ if(n<3||n>6||new Set(L.map(s=>s.toLowerCase())).size!==n||L.some(s=>!/^[a-zA-Z0-9][a-zA-Z0-9 _-]{0,14}$/.test(s))||x.length!==n||!Number.isInteger(cap)||cap<1||cap>9999||x.some(v=>!Number.isInteger(v)||v<0||v>cap))throw Error('Use 3–6 distinct short labels and one whole number per label within the scale.')
+ const query=interpret(q,L),k=query.k
+ let tests=[],facts=[],lo=x.map(()=>0),hi=x.map(()=>cap),exposed=false,total=null,edges=[]
+ const add=(s,f)=>{tests.push(f);facts.push(s)},pin=(i,v)=>{lo[i]=hi[i]=+v;add(L[i]+' = '+v,y=>y[i]===+v)}
+ let l='('+L.join('|')+')',ix=t=>L.findIndex(b=>b.toLowerCase()===t.toLowerCase())
+ if(!alt.trim())throw Error('Add at least one chart fact.')
+ for(let part of alt.split(/[.;,\n]+/).map(t=>t.trim().replace(/\s+/g," ")).filter(Boolean)){
+ let m,p=r=>new RegExp('^'+r+'$','i').exec(part)
+ if(/\d[.,]\d/.test(alt))throw Error('Use whole numbers without thousands separators.')
+ if(m=p('(?:in )?'+l+'(?: there were| recorded| reached| showed| had) (\\d+)(?: visits| loans| points| units)?'))pin(ix(m[1]),m[2])
+ else if(m=p('(\\d+)(?: visits| loans| points| units)? in '+l))pin(ix(m[2]),m[1])
+ else if(m=p(l+' (?:was |is )?(at least|at most|more than|less than|over|under) (\\d+)')){
+  let i=ix(m[1]),v=+m[3],lower=/least|more|over/i.test(m[2]),eq=/at /i.test(m[2])
+  if(lower)lo[i]=Math.max(lo[i],v+(eq?0:1));else hi[i]=Math.min(hi[i],v-(eq?0:1))
+  add(part,y=>lower?y[i]>=v+(eq?0:1):y[i]<=v-(eq?0:1))
+ }
+ else if(m=p(l+' (?:was |is )?(higher than|lower than|above|below|equal to) '+l)){
+  let i=ix(m[1]),j=ix(m[3]),op=/higher|above/i.test(m[2])?1:/lower|below/i.test(m[2])?-1:0
+  add(part,y=>Math.sign(y[i]-y[j])===op)
+  if(op)edges.push(op>0?[j,i]:[i,j])
+ }
+ else if(m=p(l+'(?:\\s*[:=]\\s*| (?:is|was|had) )(\\d+)'))pin(ix(m[1]),m[2])
+ else if(m=p('(?:[a-z]+ )?(rose|increased|fell|decreased|grew|declined) (?:each|every) (?:month|day|year|week|period)(?: from (\\d+) in '+l+' to (\\d+) in '+l+')?')){
+ let inc=/rose|increased|grew/i.test(m[1])
+ if(m[2]){if(ix(m[3])!==0||ix(m[5])!==n-1)throw Error('Use the first and last labels for this trend.');pin(0,m[2]);pin(n-1,m[4])}
+ for(let i=1;i<n;i++)edges.push(inc?[i-1,i]:[i,i-1]);for(let i=1;i<n;i++)add(L[i-1]+(inc?' < ':' > ')+L[i],y=>inc?y[i]>y[i-1]:y[i]<y[i-1])
+ }else if(m=p(l+' (?:was|is) the (highest|lowest)')){
+ let i=ix(m[1]),h=/highest/i.test(m[2]);exposed||=k===(h?3:4);for(let j=0;j<n;j++)if(i!==j)edges.push(h?[j,i]:[i,j]);add(part,y=>y.every((v,j)=>i===j||(h?v<y[i]:v>y[i])))
+ }else if(m=p(l+' (?:was|is) (above|below) (\\d+)')){
+ let i=ix(m[1]),v=+m[3];if(/above/i.test(m[2]))lo[i]=Math.max(lo[i],v+1);else hi[i]=Math.min(hi[i],v-1)
+ const h=/above/i.test(m[2]);add(part,y=>h?y[i]>v:y[i]<v)
+ }else if(m=p('(?:The )?(?:total|sum)(?: is | was |: *)(\\d+)')){let v=+m[1];total=v;exposed||=k===5&&query.scope.length===n;add(part,y=>y.reduce((a,b)=>a+b,0)===v)}
+ else throw Error('Unrecognized phrase “'+part+'”. Try the wording guide.')
+ }
+ if(!facts.length)throw Error('Add chart facts.')
+ const raw=L.map((s,i)=>s+': '+x[i]+'.').join(' '),answer=calc(x,k,L,query)
+ let conflicts=facts.filter((s,i)=>!tests[i](x))
+ if(conflicts.length)return {query,conflicts,fix:raw,L,x,k,answer}
+ // Strict order bounds propagate along chains. Only prune branches that cannot satisfy a fact.
+ for(let pass=0;pass<n;pass++)for(const [a,b] of edges){
+  lo[b]=Math.max(lo[b],lo[a]+1);hi[a]=Math.min(hi[a],hi[b]-1)
+ }
+ const order=L.map((_,i)=>i).sort((a,b)=>(hi[a]-lo[a])-(hi[b]-lo[b]))
+ const rows=[],groups=new Map(),y=[],bad=new Set();let nodes=0,pick=0,best=-Infinity
+ function visit(depth,sum=0){
+ if(++nodes>500000)throw Error('Search limit reached. Add more exact values to narrow the search.')
+ if(depth<n){
+  const i=order[depth];let lower=lo[i],upper=hi[i]
+  for(const [a,b] of edges){
+   if(a===i&&y[b]!==undefined)upper=Math.min(upper,y[b]-1)
+   if(b===i&&y[a]!==undefined)lower=Math.max(lower,y[a]+1)
+  }
+  if(total!==null){
+   const rest=order.slice(depth+1)
+   lower=Math.max(lower,total-sum-rest.reduce((s,j)=>s+hi[j],0))
+   upper=Math.min(upper,total-sum-rest.reduce((s,j)=>s+lo[j],0))
+  }
+  for(let v=lower;v<=upper;v++){y[i]=v;visit(depth+1,sum+v)}
+  y[i]=undefined;return
+ }
+ if(!tests.every(t=>t(y)))return
+ if(rows.length>=60000)throw Error("More than 60,000 charts. Add exact values to narrow the search.")
+ let a=calc(y,k,L,query),mask=0,count=0
+ for(let j=0;j<n;j++)if(y[j]!==x[j]){mask|=1<<j;count++}
+ if(a!==answer)bad.add(mask)
+ let score=(a!==answer?1e7:0)+(count?1e6:0)-(a.startsWith('Tie')?1e5:0)-count*1e4-Math.abs(y[1]+x[1]-x[0]-x[2])
+ if(score>best){best=score;pick=rows.length}
+ groups.set(a,(groups.get(a)||0)+1);rows.push({v:y.slice(),a})
+ }
+ visit(0)
+ let fix=exposed?raw:null,extra=''
+ if(bad.size){
+ let b=L.map((_,i)=>i)
+ for(let mask=1;mask<1<<n;mask++){
+ let ids=L.flatMap((_,i)=>mask&1<<i?[i]:[])
+ if(ids.length<b.length&&[...bad].every(t=>t&mask))b=ids}
+ extra=b.map(i=>L[i]+': '+x[i]+'.').join(' ');fix=alt.trim().replace(/[.;]+$/,'')+'. '+extra
+ }
+ return {query,L,x,k,answer,rows,groups,pick,facts,fix,extra,exposed}
+}
+if(typeof module!=='undefined')module.exports={samples,solve,calc,training,infer,interpret,classify}
+
+const el=id=>document.getElementById(id),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+let d,r,idx,prior=null,heights=[],fresh=false
+samples.forEach((s,i)=>el('ex').add(new Option(['Website visits','Overall change','Library loans','Answer exposed','Conflicting data','Two labels only'][i],i)))
+names.forEach((s,i)=>el('ask').add(new Option(s,i)))
+function loadSample(i){
+ d=samples[i].slice();el('kind').value=i===2?'Line':'Bar';show()
+}
+function show(){
+ prior=null;el('alt').value=d[3];el('q').value=d[4];el('title').textContent=d[0]
+ el('data').innerHTML=d[1].split(',').map((s,i)=>'<label for="d'+i+'">'+esc(s.trim())+'</label><input maxlength="4" inputmode="numeric" id="d'+i+'" value="'+esc(d[2].split(',')[i].trim())+'">').join('')
+ run()
+}
+function chart(v,a,twin){
+ const c=twin?'#7049c1':'#00796d',n=v.length,w=330/n,h=162,xc=i=>39+w*(i+.5),yc=u=>193-u*h/d[5]
+ let svg='<svg role="img" aria-label="'+esc(r.L.map((l,i)=>l+' '+v[i]).join(', '))+'" viewBox="0 0 380 235">'
+ for(let j=0;j<=3;j++){let y=193-h*j/3;svg+='<path d="M38 '+y+'H370" stroke="#d7e0e7" stroke-dasharray="4 4"/><text x="38" y="'+(y+5)+'" text-anchor="end" fill="#536478" font-size="11">'+Math.round(d[5]*j/3*10)/10+'</text>'}
+ let line=el('kind').value==='Line'
+ if(line)svg+='<polyline points="'+v.map((u,i)=>xc(i)+','+yc(u)).join(' ')+'" stroke="'+c+'" stroke-width="4" fill="none"/>'
+ v.forEach((u,i)=>{
+ let x=xc(i),y=yc(u)
+ svg+=line?'<circle cx="'+x+'" cy="'+y+'" r="7" fill="'+c+'"/>':'<rect x="'+(x-w*.27)+'" y="'+y+'" width="'+w*.54+'" height="'+(193-y)+'" rx="5" fill="'+c+'"/>'
+ let l=r.L[i],len=Math.floor(w/8)
+ svg+='<text x="'+x+'" y="'+(y-11)+'" text-anchor="middle" fill="'+c+'" font-size="16" font-weight="bold">'+u+'</text><text x="'+x+'" y="216" text-anchor="middle" fill="#415065" font-size="14">'+esc(l.length>len?l.slice(0,len-1)+'…':l)+'</text>'
+ })
+ return '<h3>'+(twin?'Possible twin':'Original chart')+'</h3><small>'+esc(d[0])+'</small>'+svg+'</svg><div class="answer"><small>'+esc(r.query.description)+'</small>'+esc(a)+'<div class="math">'+esc(explain(v))+'</div></div>'
+}
+function move(j){
+ idx=+j;const row=r.rows[idx],diff=r.L.flatMap((l,i)=>row.v[i]===r.x[i]?[]:[l+' '+r.x[i]+' → '+row.v[i]])
+ el('right').innerHTML=chart(row.v,row.a,true)
+ el('slide').setAttribute('aria-valuetext','Chart '+(idx+1)+' of '+r.rows.length+'. '+(diff.join(', ')||'Original values')+'. Answer: '+row.a)
+ el('tbl').innerHTML=compareTable(row.v)
+ el('current').textContent=(idx+1)+' / '+r.rows.length
+ el('difference').textContent=(diff.join(' · ')||'Original values')+' · '+(row.a===r.answer?'Same answer':'Different answer')+' · '+row.a
+}
+function run(focus=false){
+ window.speechSynthesis?.cancel()
+ d[2]=Array.from(document.querySelectorAll('#data input'),u=>u.value).join(',');d[3]=el('alt').value;d[4]=el('q').value
+ const out=el('out');el('intent').textContent='';el('live').textContent='';r=null
+ try{
+ r=solve(d);el('intent').textContent='Interpreted as: '+r.query.description
+ let bad=r.conflicts,multi=r.groups?.size>1,unique=!bad&&!multi&&!r.exposed
+ let label=bad?'Description conflicts with data':r.exposed?'The description gives away the answer':multi?'Multiple answers possible':'One answer within this scale'
+ let info=bad?bad.join(', '):r.rows.length+' matching chart'+(r.rows.length===1?'':'s')+' · '+r.groups.size+' distinct answer'+(multi?'s':'')+' · Whole numbers from 0 to '+d[5]
+ el('live').textContent=label+'. '+info+'. '+r.query.description
+ let compare=!bad&&r.rows.length>1
+ out.innerHTML='<div role="status" class="status '+(unique?'good':'')+'"><h2>'+(unique?'✓  ':'')+label+'</h2><p>'+esc(info)+'</p></div><div class="pair"><div class="card chart">'+chart(r.x,r.answer,false)+'</div><div id="right" class="card chart twin">'+(bad?'<h3>Check the data</h3><p>At least one stated fact excludes the original chart. Confirm your source before replacing the description.</p>':'<h3>What the student receives</h3><p>'+esc(student())+'</p><hr><p>'+esc(d[4])+'</p>')+'</div></div>'+
+ (compare?'<div class="card"><div class="row"><label for="slide">Explore matching charts</label><span id="current" class="tag"></span></div><input type="range" id="slide" min="0" max="'+(r.rows.length-1)+'" value="'+r.pick+'" oninput="move(this.value)"><p id="difference" aria-live="polite"></p></div>':'')+
+ (r.fix?'<div class="card row"><div class="flex"><h3>'+(r.extra?'Smallest addition':'Suggested replacement')+'</h3><p>'+esc(r.extra||r.fix)+'</p></div><button class="primary" onclick="applyFix()">Apply &amp; retest</button></div>':'<div class="card row"><div class="flex"><h3>Consistent answer</h3><p>Review the wording before sharing with students.</p></div><button onclick="download(student()+String.fromCharCode(10)+d[4],\'Student.txt\')">Save text</button><button class="primary" onclick="saveStudent()">Student HTML</button>'+(prior!==null?'<button onclick="undo()">Undo</button>':'')+'</div>')+
+ (!bad?distribution()+otherQuestions()+'<details><summary>View mathematical proof</summary><div id="tbl"></div><pre>'+esc(proof())+'</pre></details>':'')
+ idx=r.pick;if(compare)move(r.pick)
+ }catch(e){r=null;out.innerHTML='<div role="alert" class="status"><h2>Review the inputs</h2><p>'+esc(e.message)+'</p>'+(e.message===unsupported?suggest():'')+'</div>'}
+ if(focus)out.focus()
+}
+function student(){return d[0]+'. Categories in order: '+d[1]+'. Whole numbers from 0 to '+d[5]+'. '+d[3]}
+function proof(){return 'Question: '+r.query.description+'\nClosest language example: '+r.query.match+' (similarity '+r.query.score.toFixed(2)+', not a probability)\nParsed facts: '+r.facts.join('   ·   ')+'\n\nAll matching charts, grouped by answer\n'+Array.from(r.groups,([a,n])=>a+'    × '+n).slice(0,60).join('\n')+(r.groups.size>60?'\nFirst 60 groups shown.':'')+'\n\nOnly the stated bounds and parsed facts constrain the search. Ties count as a separate outcome.'}
+function applyFix(){prior=d[3];el('alt').value=r.fix;run(true)}
+function undo(){el('alt').value=prior;prior=null;run(true)}
+function download(s,name,type='text/plain'){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:type+';charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+function save(){if(!r)run(true);if(!r)return;download(['AltTwin | Teacher report',student(),d[4],r.query.description,'Original: '+r.x.join(', ')+' / '+r.answer,r.conflicts?'Conflict: '+r.conflicts.join(', '):proof()+'\n\nExample: '+r.rows[idx].v.join(', ')+' / '+r.rows[idx].a,r.fix?'Suggested description: '+r.fix:'One answer under the stated assumptions.',prior?'Previous description: '+prior:'','Teacher review required.'].join('\n\n'),'AltTwin-report.txt')}
+el('preview').onclose=()=>window.speechSynthesis?.cancel()
+function listen(){if(!window.speechSynthesis)return alert('Speech is unavailable in this browser.');if(speechSynthesis.speaking){speechSynthesis.cancel();return}let u=new SpeechSynthesisUtterance(student()+' '+d[4]);u.lang='en-US';u.rate=.88;u.onerror=e=>{if(e.error!=='interrupted'&&e.error!=='canceled')alert('Speech playback is unavailable on this device.')};speechSynthesis.speak(u)}
+document.querySelector('aside').oninput=e=>{if(e.target.tagName!=='SELECT'){prior=null;run()}}
+function edit(isNew){
+ fresh=isNew;el('file').value='';el('msg').textContent='';el('confirm').hidden=el('photo').hidden=el('cal').hidden=true;el('verified').checked=false
+ let t=isNew?['','A, B, C','',0,0,100]:d
+ for(let [i,s] of [[0,'heading'],[1,'labels'],[2,'values'],[5,'cap']])el(s).value=t[i]
+ el('edit').showModal()
+}
+for(const id of ['labels','values','cap'])el(id).oninput=()=>{el('verified').checked=false}
+function scaleBars(){
+ el('verified').checked=false
+ let m=+el('maxval').value
+ el('values').value=m>0?heights.map(h=>Math.round(h*m/Math.max(...heights))).join(', '):''
+ el('cap').value=Math.max(1,m)
+}
+async function readfile(f){
+ if(!f)return
+ try{
+ if(f.size>8000000)throw Error('Use a file smaller than 8 MB.')
+ el('confirm').hidden=el('photo').hidden=el('cal').hidden=true;el('verified').checked=false;el('values').value=''
+ if(/\.csv$/i.test(f.name)){
+ let rows=(await f.text()).trim().split(/\r?\n/).map(l=>l.split(/[,;\t]/).map(s=>s.trim().replace(/^"|"$/g,'')))
+ if(rows.some(a=>a.length!==2))throw Error('Expected two columns.')
+ if(/^(value|count|amount|visits|score|number|total|loans|points|units)$/i.test(rows[0][1]))rows.shift()
+ if(rows.length<3||rows.length>6||rows.some(a=>!/^\d+$/.test(a[1])))throw Error('Use 3–6 rows of label,integer. Optional header: Label,Value.')
+ el('labels').value=rows.map(p=>p[0]).join(', ');el('values').value=rows.map(p=>p[1]).join(', ');el('cap').value=Math.max(1,...rows.map(p=>Number(p[1])))
+ }else{
+ if(!/^image\/(png|jpeg|webp)$/.test(f.type))throw Error('Use PNG, JPEG, WebP or CSV.')
+ let bmp=await createImageBitmap(f),c=document.createElement('canvas'),w=c.width=Math.min(1200,bmp.width),h=c.height=Math.min(1100,bmp.height),ctx=c.getContext('2d')
+ ctx.drawImage(bmp,0,0,w,h);bmp.close();el('photo').src=c.toDataURL();el('photo').hidden=false
+ heights=imageBars(ctx.getImageData(0,0,w,h).data,w,h)
+ el('confirm').hidden=false
+ el('labels').value='ABCDEF'.slice(0,heights.length).split('').join(', ');el('cal').hidden=false;el('maxval').value=''
+ }
+ fresh=true;el('heading').value=f.name.replace(/\.[^.]+$/,'').slice(0,45);el('msg').textContent=el('confirm').hidden?'Check labels, scale and values against your source.':heights.length+' bars detected. Enter the tallest value. Zero or faint bars can be missed.'
+ }catch(e){el('msg').textContent=e.message}
+}
+function commit(){
+ if(!el('confirm').hidden&&!el('verified').checked){el('msg').textContent='Verify all estimates first.';el('verified').focus();return}
+ let t=[el('heading').value.trim(),el('labels').value,el('values').value,d[3],d[4],Number(el('cap').value)]
+ if(!t[0]){el('msg').textContent='Enter a chart title.';return}
+ if(fresh){t[3]=t[1].split(',').map((l,i)=>l.trim()+': '+t[2].split(',')[i]?.trim()+'.').join(' ');t[4]=training[names[0]][0]}
+ try{solve([t[0],t[1],t[2],t[1].split(',').map((l,i)=>l.trim()+': '+t[2].split(',')[i]?.trim()+'.').join(' '),training[names[0]][0],t[5]])}catch(e){el('msg').textContent=e.message;return}
+ d=t;el('edit').close();show()
+}
+function explain(v){
+ let {scope,mode}=r.query,a=scope.map(i=>v[i]),delta=a.slice(1).map((n,i)=>n-a[i])
+ if([0,1,11,12,13].includes(r.k))return 'Steps: '+delta.map(n=>(n>0?'+':'')+n).join(' then ')
+ if(r.k===5)return a.join(' + ')
+ if(r.k===6)return '('+a.join(' + ')+') ÷ '+a.length
+ if(r.k===7||mode==='absolute')return Math.max(...a)+' − '+Math.min(...a)
+ if(r.k===2)return mode==='decrease'?a[0]+' − '+a.at(-1):a.at(-1)+' − '+a[0]
+ if(r.k===10)return 'Sorted: '+a.sort((a,b)=>a-b).join(', ')
+ return 'Values: '+a.join(', ')
+}
+function distribution(){
+ if(!r.groups||r.groups.size<2)return ''
+ const entries=[...r.groups].sort((a,b)=>b[1]-a[1])
+ return '<div class="card"><h3>Answers across matching charts</h3><p class="note">Select an answer to inspect a chart that produces it.</p>'+
+ entries.slice(0,6).map(([a,count])=>'<button class="group" onclick="choose('+r.rows.findIndex(x=>x.a===a)+')"><span>'+esc(a)+'</span><span class="track"><span style="width:'+100*count/r.rows.length+'%"></span></span><b>'+count+' / '+r.rows.length+'</b></button>').join('')+
+ (entries.length>6?'<small>Six most frequent answers shown.</small>':'')+'</div>'
+}
+function choose(i){el('slide').value=i;move(i);el('slide').focus()}
+function compareTable(v){
+ return '<table><caption>Chart values in reading order</caption><thead><tr><th>Category</th><th>Original</th><th>Twin</th><th>Change</th></tr></thead><tbody>'+v.map((u,i)=>'<tr><th scope="row">'+esc(r.L[i])+'</th><td>'+r.x[i]+'</td><td>'+u+'</td><td>'+(u>r.x[i]?'+':'')+(u-r.x[i])+'</td></tr>').join('')+'</tbody></table>'
+}
+function preview(){
+ el('previewText').textContent=student()
+ el('previewQuestion').textContent=d[4]
+ el('preview').showModal()
+}
+function saveStudent(){
+ if(!r||r.fix||r.groups.size!==1)return
+ const html='<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(d[0])+' | Chart exercise</title><style>body{max-width:38em;margin:8vh auto;padding:0 6%;font:1.27rem/1.65 system-ui;color:#16263b}h1,h2{line-height:1.2}h2{font-size:1.25em;color:#006456}p{white-space:pre-wrap;overflow-wrap:anywhere}</style><main><h1>'+esc(d[0])+'</h1><h2>Chart description</h2><p>Categories in order: '+esc(d[1])+'. Whole numbers from 0 to '+d[5]+'.</p><p>'+esc(d[3])+'</p><h2>Question</h2><p>'+esc(d[4])+'</p></main></html>'
+ download(html,'AltTwin-student.html','text/html')
+}
+function suggest(){
+ const m=classify(el('q').value)
+ if(m.score<.18)return ''
+ return '<p>Possible AI-suggested full-series template (not verified). Use only if it matches your question.</p><button class="mini" onclick="useTemplate('+m.k+')">'+esc(training[names[m.k]][0])+'</button>'
+}
+function useTemplate(i){el('q').value=training[names[i]][0];prior=null;run(true)}
+function imageBars(p,w,h){
+ // Longest saturated vertical segment per column; group around a shared baseline.
+ const columns=[]
+ for(let x=0;x<w;x++){
+  let best=0,end=0,streak=0
+  for(let y=0;y<h;y++){
+   const i=4*(y*w+x),a=p[i],b=p[i+1],c=p[i+2]
+   streak=p[i+3]>160&&Math.max(a,b,c)-Math.min(a,b,c)>48?streak+1:0
+   if(streak>best){best=streak;end=y}
+  }
+  columns.push({best,end})
+ }
+ const bands=[]
+ for(let x=0;x<w;){
+  let start=x,base=columns[x].end
+  if(columns[x].best<2){x++;continue}
+  while(x<w&&columns[x].best>=2&&Math.abs(columns[x].end-base)<=3)x++
+  if(x-start>=Math.max(3,w*.012)){
+   const segment=columns.slice(start,x).map(c=>c.best).sort((a,b)=>a-b)
+   bands.push({base,start,width:x-start,height:segment[Math.floor(segment.length/2)]})
+  }
+ }
+ const groups=bands.map(b=>bands.filter(a=>Math.abs(a.base-b.base)<=3)).sort((a,b)=>b.length-a.length)
+ const bars=groups[0]||[]
+ const gaps=bars.slice(1).map((b,i)=>b.start-bars[i].start)
+ if(bars.length<3||bars.length>6||Math.max(...gaps)>Math.min(...gaps)*1.45||
+  Math.max(...bars.map(b=>b.width))>Math.min(...bars.map(b=>b.width))*1.6)
+  throw Error('Could not verify evenly spaced bars. Check for missing or zero-height bars and enter values manually.')
+ return bars.map(b=>b.height)
+}
+function otherQuestions(){
+ if(!r.groups||r.rows.length>5000)return ''
+ return '<details><summary>Same description, different question</summary><p>Try another full-series question without changing any chart facts. Counts include ties. A single answer may still be stated directly.</p>'+
+ [0,1,2,3,4,5,6,7,10].filter(i=>i!==r.k||r.query.scope.length!==r.x.length||r.query.mode).map(i=>{
+ const count=new Set(r.rows.map(row=>calc(row.v,i,r.L))).size
+ return '<button class="group" style="grid-template-columns:1fr auto" onclick="useTemplate('+i+')"><span>'+esc(training[names[i]][0])+'</span><b>'+count+(count===1?' answer':' answers')+'</b></button>'
+ }).join('')+'</details>'
+}
+
+loadSample(0)
+</script></html>
